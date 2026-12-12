@@ -18,7 +18,7 @@ We prove Conjecture~434e of Ermelinda DeLaVi\~{n}a's \emph{Written on the Wall I
 \[
   i(G) \le \mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2,
 \]
-where $i(G)$ is the independent domination number, $\mathrm{SW}(G^c)$ is the Szekeres--Wilf number (degeneracy) of the complement graph $G^c$, $C$ is the center of $G$, and $\operatorname{ecc}(C) = \max_{v \notin C} \operatorname{dist}_G(v, C)$. The entire proof is formally verified in Lean~4 (\texttt{v4.35.0-rc2}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+where $i(G)$ is the independent domination number, $\mathrm{SW}(G^c)$ is the Szekeres--Wilf number (degeneracy) of the complement graph $G^c$, $C$ is the center of $G$, and $\operatorname{ecc}(C) = \max_{v \in V} \operatorname{dist}_G(v, C)$ (which equals $0$ whenever $C = V$, e.g., on complete graphs). The entire proof is formally verified in Lean~4 (\texttt{v4.35.0-rc2}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
 \end{abstract}
 
 \section{Main Theorem}
@@ -52,6 +52,6 @@ so $Q[1..e]$ and $R'[0..e]$ are vertex-disjoint, the only possible cross-edges a
 \end{itemize}
 
 \section{Formal Verification}
-The Lean~4 formalization is publicly available at \url{https://github.com/rbethencourt/wowii-434e-proof} and passes \texttt{lake build} and six-kernel \texttt{lake comparator --paranoid} verification using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+The Lean~4 formalization is publicly available at \url{https://github.com/rbethencourt/wowii-434e-proof} and passes \texttt{lake build} and \texttt{comparator.json} verification (Lean~4 kernel, \texttt{con-ron}, and \texttt{NanoDa}) using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \end{document}

@@ -11,7 +11,7 @@ where:
 - $i(G)$ is the independent domination number of $G$,
 - $\mathrm{SW}(G^c)$ is the Szekeres–Wilf number (degeneracy) of the complement graph $G^c$,
 - $C = G.\mathrm{center}$ is the center of $G$, and
-- $\operatorname{ecc}(C) = \max_{v \notin C} \operatorname{dist}_G(v, C)$ is the eccentricity of $C$.
+- $\operatorname{ecc}(C) = \max_{v \in V} \operatorname{dist}_G(v, C)$ is the eccentricity of $C$ (which equals $0$ when $C = V$, e.g., on complete graphs such as $K_4$, matching the Lean `Finset.sup` convention).
 
 ## Proof Overview
 
@@ -30,7 +30,7 @@ We resolve all four regimes of $e := \operatorname{ecc}(C)$ completely in Lean 4
 ```bash
 lake build
 ```
-Verified locally with Lean `v4.35.0-rc2` and all 6 independent kernels via `lake comparator --paranoid`.
+Verified with Lean `v4.35.0-rc2` (`lake build`) and `comparator.json` (Lean 4 kernel, `con-ron`, and `NanoDa`), using only standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 ## License
 
