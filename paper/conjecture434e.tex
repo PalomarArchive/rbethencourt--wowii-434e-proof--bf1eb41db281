@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A Four-Regime Proof of Written on the Wall II Conjecture 434e via Complement Descent and Geodesic Cross-Distance Packing}
+\author{Ryan Bethencourt}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~434e of Ermelinda DeLaVi\~{n}a's \emph{Written on the Wall II} (Graffiti.pc): for every finite simple connected graph $G = (V, E)$ on $n > 3$ vertices,
+\[
+  i(G) \le \mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2,
+\]
+where $i(G)$ is the independent domination number, $\mathrm{SW}(G^c)$ is the Szekeres--Wilf number (degeneracy) of the complement graph $G^c$, $C$ is the center of $G$, and $\operatorname{ecc}(C) = \max_{v \notin C} \operatorname{dist}_G(v, C)$. The entire proof is formally verified in Lean~4 (\texttt{v4.35.0-rc2}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+\end{abstract}
+
+\section{Main Theorem}
+\begin{theorem}[Written on the Wall II, Conjecture 434e]
+For every finite simple connected graph $G = (V, E)$ with $|V| > 3$,
+\[
+  i(G) \le \mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2.
+\]
+\end{theorem}
+
+\section{Proof Sketch}
+Let $e := \operatorname{ecc}(C)$, $r := \operatorname{rad}(G) \ge e$, and pick a vertex $v \in V$ minimizing $\deg_{G^c}(v)$, so that $W_v := V \setminus N_G[v]$ satisfies $|W_v| \le \mathrm{SW}(G^c)$. Extending any independent set $A \subseteq W_v$ with open neighborhood $N \subseteq W_v$ to a maximal independent set of $G[W_v]$ and adding $v$ gives the Golden Drop Lemma:
+\[
+  i(G) + |N| \le |W_v| + 1 \le \mathrm{SW}(G^c) + 1.
+\]
+
+\paragraph{Case 1: $e \le 1$.} Taking $A = N = \emptyset$ immediately gives $i(G) \le \mathrm{SW}(G^c) + 1 \le \mathrm{SW}(G^c) - e + 2$.
+
+\paragraph{Case 2: $e = 2$.} Assume for contradiction $i(G) = \mathrm{SW}(G^c) + 1 = k + 1$ with $e \ge 2$. In $H = G^c$, every vertex and edge extends to a $(k+1)$-clique, no vertex dominates $V$, and every degree-$k$ vertex of $H$ has eccentricity $\le 2$ in $G$, forcing $r = 2$. Call $w$ \emph{bad} if $\exists z \in N_H(w)$ with $N_H[w] \cup N_H[z] = V$ (equivalently $w \notin C$). Picking $u$ at distance $\ge 2$ from $C$, every $y \in U(u) := V \setminus N_H[u]$ is bad. Choose $u$ minimizing $|U(u)|$ among vertices with all of $U(u)$ bad, and fix a $k$-degeneracy ordering $<$ of $H$. The earliest vertex $m$ of $U(u) \cup B$ (where $B = N_H(U(u)) \setminus U(u)$) cannot lie in $U(u)$ (else $\deg_H(m) \le k$, making $N_H[m]$ a clique and its partner dominating). Thus $m \in B$ has forward neighborhood $K \setminus \{m\}$ for a $(k+1)$-clique $K \subseteq U(u) \cup B$, forcing $u < m$ and hence $u < x$ for all $x \in U(u) \cup B$. For any $y \in U(u)$ with partner $z \in B$, every $x \in V \setminus (U(u) \cup B)$ lies in $N_H[z]$, and every $x \in B \setminus \{z\}$ shares a $(k+1)$-clique $K_x$ with $u$ whose $<$-minimum $q \le u$ lies outside $U(u) \cup B$, forcing $z \in N_H^+(q) = K_x \setminus \{q\}$ and $z \sim_H x$. Hence $U(z) \subsetneq U(u)$ consists entirely of bad vertices, contradicting minimality of $|U(u)|$.
+
+\paragraph{Case 3: $e = 3$.} If no independent set $A \subseteq W_v$ has $|N_{W_v}(A)| \ge 2$, then $G[W_v]$ has at most one edge $wx$. Since $\operatorname{ecc}_G(v) \ge r \ge 3$, a shortest path $v - y - w - x$ forces every $z \neq x$ to satisfy $\operatorname{dist}_G(v, z) \le 2$, making both $v, y \in C$ and $\operatorname{ecc}(C) \le 2$, contradiction.
+
+\paragraph{Case 4: $e \ge 4$.} Pick $u_0$ with $\operatorname{dist}(u_0, C) = e$, $c \in C$ with $\operatorname{dist}(c, u_0) = e$, and a geodesic $Q = (c = q_0, \dots, q_e = u_0)$. Since $q_1 \notin C$, there exists $y$ with $\operatorname{dist}(q_1, y) = r + 1$ and $\operatorname{dist}(c, y) = r \ge e$. Let $R' = (c = r_0, \dots, r_e)$ be the length-$e$ prefix of a $c$--$y$ geodesic. Triangle inequalities yield
+\[
+  \operatorname{dist}_G(q_i, r_j) \ge \max(j - i + 2,\, i - j) \qquad (1 \le i \le e,\; 0 \le j \le e),
+\]
+so $Q[1..e]$ and $R'[0..e]$ are vertex-disjoint, the only possible cross-edges are $q_{j+1} r_j$, and any $q_i, r_j \in N_G[v]$ satisfy $j \le i \le j + 2$.
+\begin{itemize}
+  \item For $e \ge 8$, the three mod-3 classes $A_t = \{q_i \in W_v : i \equiv 2 + t \pmod 3\} \cup \{r_j \in W_v : j \equiv t \pmod 3\}$ are independent and satisfy $\sum_{t=0}^2 |N(A_t)| \ge 2 E_{\mathrm{surv}} - 1$. Since $N_G[v]$ destroys at most $6$ of the $2e$ path edges of $q_e - \dots - q_1 - r_0 - \dots - r_e$, $\sum_{t=0}^2 |N(A_t)| \ge 4e - 13 \ge 3(e - 1) - 2$, yielding some $|N(A_t)| \ge e - 1$.
+  \item For $e \in \{4, 5, 6, 7\}$, a finite kernel-decidable check over all 376 valid footprints $(N_G[v] \cap Q, N_G[v] \cap R')$ either produces an independent $A \subseteq S_0$ with $|N(A)| \ge e - 1$, or produces $|N(A)| = e - 2$ with $r_e \notin A$, some $q_i \in N_G[v]$ ($i \ge 2$), and $\operatorname{dist}_G(v, x) \le e - 1$ for all $x \in Q[1..e] \cup R'[0..e-1]$. Then $\operatorname{dist}_G(v, u_0) < e$ implies $v \notin C$, giving $s$ with $\operatorname{dist}_G(v, s) \ge r + 1$. Taking the predecessor $t$ of $s$ on a $c$--$s$ geodesic (length $\le r$) yields $t \notin Q[1..e] \cup R'[0..e]$, independent $A \cup \{s\}$, and $|N(A \cup \{s\})| \ge (e - 2) + 1 = e - 1$.
+\end{itemize}
+
+\section{Formal Verification}
+The Lean~4 formalization is publicly available at \url{https://github.com/rbethencourt/wowii-434e-proof} and passes \texttt{lake build} and six-kernel \texttt{lake comparator --paranoid} verification using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\end{document}
